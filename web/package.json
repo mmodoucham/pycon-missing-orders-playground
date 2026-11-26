@@ -1,0 +1,26 @@
+{
+  "name": "missing-orders-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "package:runtime": "python3.12 ../scripts/package_runtime.py",
+    "dev": "npm run package:runtime && npm run package:source && vite",
+    "build": "npm run package:runtime && npm run package:source && tsc --noEmit && vite build && python3.12 ../scripts/build_site_manifest.py",
+    "preview": "vite preview",
+    "test": "python3.12 ../scripts/test_browsers.py",
+    "package:source": "python3.12 ../scripts/export_source.py && python3.12 ../scripts/record_walkthrough.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "pyodide": "0.27.7",
+    "typescript": "5.9.3",
+    "vite": "8.3.7"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  }
+}

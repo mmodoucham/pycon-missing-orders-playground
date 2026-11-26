@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "chunk_days": [1, 30],
+    "concurrency": [1, 8],
+    "memory_budget": [20, 500],
+    "logical_orders": 1000,
+    "events": 5000,
+    "scheduler_steps": 10000,
+    "batch_steps": 50
+  },
+  "scenarios": [
+    {
+      "id": "report",
+      "title": "The missing report",
+      "description": "Follow order 101 from the source to an incomplete report.",
+      "config": {"scenario_id": "report"},
+      "presets": []
+    },
+    {
+      "id": "boundaries",
+      "title": "Find the boundary",
+      "description": "Follow the same order through four topologies and move one shop to the service.",
+      "config": {"scenario_id": "boundaries", "topology": "worker"},
+      "presets": [
+        {"id": "monolith", "title": "One application", "config": {"scenario_id": "boundaries", "topology": "monolith"}},
+        {"id": "modular", "title": "Internal modules", "config": {"scenario_id": "boundaries", "topology": "modular"}},
+        {"id": "worker", "title": "Background worker", "config": {"scenario_id": "boundaries", "topology": "worker"}},
+        {"id": "service", "title": "Independent ingestion service", "config": {"scenario_id": "boundaries", "topology": "service"}}
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "The oversized import",
+      "description": "Test whether chunks fit in a shared, modeled memory budget.",
+      "config": {"scenario_id": "memory", "chunk_days": 30},
+      "presets": [
+        {"id": "single-buffer", "title": "30-day buffer", "config": {"scenario_id": "memory", "chunk_days": 30}},
+        {"id": "daily", "title": "One-day chunks", "config": {"scenario_id": "memory", "chunk_days": 1}},
+        {"id": "overlap", "title": "Two overlapping imports", "config": {"scenario_id": "memory", "fixture": "memory-concurrent", "chunk_days": 1, "concurrency": 2}},
+        {"id": "busy-day", "title": "One busy day", "config": {"scenario_id": "memory", "fixture": "busy-day", "chunk_days": 1}}
+      ]
+    },
+    {
+      "id": "coverage",
+      "title": "The missing day",
+      "description": "Repair an unchecked date and compare it with a successfully checked empty day.",
+      "config": {"scenario_id": "coverage"},
+      "presets": []
+    },
+    {
+      "id": "retry",
+      "title": "The repeated order",
+      "description": "Lose an acknowledgement after saving and observe the effect of redelivery.",
+      "config": {"scenario_id": "retry", "policy": "safe"},
+      "presets": [
+        {"id": "naive", "title": "Naive accumulation", "config": {"scenario_id": "retry", "policy": "naive"}},
+        {"id": "safe", "title": "Versioned writes", "config": {"scenario_id": "retry", "policy": "safe"}}
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Illustrative recovery",
+      "description": "Repair missing dates, verify the report against the synthetic source and run the next import.",
+      "config": {"scenario_id": "recovery", "policy": "naive"},
+      "presets": []
+    }
+  ]
+}

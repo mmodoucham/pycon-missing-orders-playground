@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "events": {
+    "allocation_failed": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "buffer_allocated": {"path": "src/smallteams/importer.py", "function": "fetch_orders"},
+    "contract_read": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "empty_day_check": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "empty_day_checked": {"path": "src/smallteams/coverage.py", "function": "coverage_status"},
+    "gap_replayed": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "import_planned": {"path": "src/smallteams/importer.py", "function": "chunk_dates"},
+    "inline_started": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "job_acknowledged": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "job_queued": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "lease_expired": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "orders_saved": {"path": "src/smallteams/importer.py", "function": "persist_orders"},
+    "partial_report": {"path": "src/smallteams/coverage.py", "function": "coverage_status"},
+    "permit_acquired": {"path": "src/smallteams/scheduler.py", "function": "schedule"},
+    "permit_released": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "policy_selected": {"path": "src/smallteams/persistence.py", "function": "apply_order"},
+    "repair": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "report_reconciled": {"path": "src/smallteams/recovery.py", "function": "reconcile"},
+    "rollback_waiting": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "route_cutover": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "route_rolled_back": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "scheduled_import": {"path": "src/smallteams/scheduler.py", "function": "submit"},
+    "scheduled_import_verified": {"path": "src/smallteams/recovery.py", "function": "reconcile"},
+    "service_import": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "topology_selected": {"path": "src/smallteams/scenarios.py", "function": "enact"},
+    "totals_rebuilt": {"path": "src/smallteams/reporting.py", "function": "rebuild_totals"},
+    "worker_restarted": {"path": "src/smallteams/scheduler.py", "function": "_transition"},
+    "write_failed": {"path": "src/smallteams/importer.py", "function": "persist_orders"}
+  }
+}
